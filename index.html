@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CurdBatch helps small dairy processors and dairy students standardize milk, plan curd batches, check FSSAI milk classes and keep batch records.">
+  <title>CurdBatch — Dairy batch formulation for small processors</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="CurdBatch home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span>CurdBatch</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#how">How it works</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <p class="eyebrow">Early-stage open-source dairy tool</p>
+        <h1>Standardize the milk. Plan the curd batch. Keep the record.</h1>
+        <p class="lead">
+          CurdBatch is being built for small curd makers, dairy students and
+          training labs in India who still move from milk test results to
+          batch decisions using paper charts and manual calculations.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#tools">Try the calculators</a>
+          <a class="button secondary" href="#roadmap">See the roadmap</a>
+        </div>
+        <p class="note">Free in the browser. No account. Batch notes stay on your device.</p>
+      </div>
+
+      <aside class="hero-card" aria-label="Example batch">
+        <p class="card-kicker">Example batch</p>
+        <h2>100 kg curd milk</h2>
+        <dl>
+          <div><dt>Starting SNF</dt><dd>8.5%</dd></div>
+          <div><dt>Target SNF</dt><dd>10.5%</dd></div>
+          <div><dt>SMP to add*</dt><dd>2.34 kg</dd></div>
+          <div><dt>Final batch</dt><dd>102.34 kg</dd></div>
+        </dl>
+        <p class="small">*Using skim milk powder at 96% SNF. Always use your powder specification.</p>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="how">
+      <div class="section-heading">
+        <p class="eyebrow">One workflow</p>
+        <h2>From milk test to batch sheet</h2>
+      </div>
+      <div class="steps">
+        <article>
+          <span>1</span>
+          <h3>Test</h3>
+          <p>Enter fat and corrected lactometer reading to estimate SNF and total solids.</p>
+        </article>
+        <article>
+          <span>2</span>
+          <h3>Standardize</h3>
+          <p>Blend two milk streams to a target fat, or calculate powder needed to raise SNF.</p>
+        </article>
+        <article>
+          <span>3</span>
+          <h3>Check</h3>
+          <p>Compare fat and SNF with the FSSAI minimums for the selected milk class.</p>
+        </article>
+        <article>
+          <span>4</span>
+          <h3>Record</h3>
+          <p>Save a simple batch note on the device and copy it into your register or message.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tools" id="tools">
+      <div class="section-heading">
+        <p class="eyebrow">Working tools</p>
+        <h2>Calculators</h2>
+        <p>Percentages are by mass. Results are planning estimates — confirm the finished batch with your normal laboratory method.</p>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <h3>Milk standardization</h3>
+          <p class="tool-intro">Pearson-square blending of a higher-fat and lower-fat stream.</p>
+          <form id="pearson-form">
+            <label>Higher-fat stream (%) <input name="high" type="number" step="0.01" min="0" max="100" value="4.5" required></label>
+            <label>Lower-fat stream (%) <input name="low" type="number" step="0.01" min="0" max="100" value="0.1" required></label>
+            <label>Target fat (%) <input name="target" type="number" step="0.01" min="0" max="100" value="3.0" required></label>
+            <label>Batch size (kg) <input name="batch" type="number" step="0.1" min="0.1" value="1000" required></label>
+            <button class="button primary" type="submit">Calculate blend</button>
+          </form>
+          <output id="pearson-result" class="result" aria-live="polite"></output>
+        </article>
+
+        <article class="tool-card">
+          <h3>SNF from CLR</h3>
+          <p class="tool-intro">Estimate SNF from corrected lactometer reading and fat.</p>
+          <form id="snf-form">
+            <label>Corrected lactometer reading <input name="clr" type="number" step="0.1" min="0.1" value="28" required></label>
+            <label>Fat (%) <input name="fat" type="number" step="0.01" min="0" max="100" value="4.0" required></label>
+            <label>Formula used by your dairy
+              <select name="formula">
+                <option value="bis">BIS / common Indian form</option>
+                <option value="common">Common Richmond-type form</option>
+                <option value="richmond">Richmond original form</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit">Calculate SNF</button>
+          </form>
+          <output id="snf-result" class="result" aria-live="polite"></output>
+          <p class="small">Formula constants differ between dairies and unions. Use the formula your dairy has adopted.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Raise SNF for curd</h3>
+          <p class="tool-intro">Calculate skim milk powder needed to reach a target SNF.</p>
+          <form id="powder-form">
+            <label>Milk quantity (kg) <input name="milk" type="number" step="0.1" min="0.1" value="100" required></label>
+            <label>Current SNF (%) <input name="currentSnf" type="number" step="0.01" min="0.01" max="100" value="8.5" required></label>
+            <label>Target SNF (%) <input name="targetSnf" type="number" step="0.01" min="0.01" max="100" value="10.5" required></label>
+            <label>Powder SNF from label (%) <input name="powderSnf" type="number" step="0.1" min="0.1" max="100" value="96" required></label>
+            <label>Current fat (%) <input name="currentFat" type="number" step="0.01" min="0" max="100" value="3.0" required></label>
+            <label>Powder fat from label (%) <input name="powderFat" type="number" step="0.01" min="0" max="100" value="0" required></label>
+            <button class="button primary" type="submit">Calculate powder</button>
+          </form>
+          <output id="powder-result" class="result" aria-live="polite"></output>
+        </article>
+
+        <article class="tool-card">
+          <h3>FSSAI milk-class check</h3>
+          <p class="tool-intro">Compare a result with the selected class minimums.</p>
+          <form id="fssai-form">
+            <label>Milk class
+              <select name="classKey">
+                <option value="buffalo">Buffalo milk</option>
+                <option value="cow">Cow milk</option>
+                <option value="mixed">Mixed milk</option>
+                <option value="standardised">Standardised milk</option>
+                <option value="toned" selected>Toned milk</option>
+                <option value="doubleToned">Double toned milk</option>
+                <option value="fullCream">Full cream milk</option>
+                <option value="skimmed">Skimmed milk</option>
+              </select>
+            </label>
+            <label>Fat (%) <input name="fat" type="number" step="0.01" min="0" max="100" value="3.0" required></label>
+            <label>SNF (%) <input name="snf" type="number" step="0.01" min="0" max="100" value="8.5" required></label>
+            <button class="button primary" type="submit">Check class</button>
+          </form>
+          <output id="fssai-result" class="result" aria-live="polite"></output>
+          <p class="small">Reference values should be verified against the current FSSAI standards before a compliance decision.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section batch-log">
+      <div class="section-heading">
+        <p class="eyebrow">On-device record</p>
+        <h2>Batch notes</h2>
+        <p>Save the decision you made, not just the calculation. Notes are stored only in this browser.</p>
+      </div>
+      <form id="batch-form" class="batch-form">
+        <label>Batch name <input name="name" type="text" placeholder="Morning curd — 31 Dec" required></label>
+        <label>Note <textarea name="note" rows="3" placeholder="100 kg milk, SNF raised 8.5% to 10.5%, SMP added 2.34 kg" required></textarea></label>
+        <button class="button primary" type="submit">Save batch note</button>
+      </form>
+      <div id="batch-list" class="batch-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section roadmap" id="roadmap">
+      <div class="section-heading">
+        <p class="eyebrow">Roadmap</p>
+        <h2>What we are building next</h2>
+      </div>
+      <div class="roadmap-grid">
+        <article>
+          <h3>AI batch assistant</h3>
+          <p>Turn milk test results and operator notes into clear standardization steps, likely causes of weak curd set, and a printable batch sheet in English and Tamil.</p>
+        </article>
+        <article>
+          <h3>Yield and cost planner</h3>
+          <p>Estimate curd yield, powder cost and margin per batch using the processor's own prices.</p>
+        </article>
+        <article>
+          <h3>Shared lab notebook</h3>
+          <p>Optional accounts for student teams and small plants to compare trials without losing paper records.</p>
+        </article>
+      </div>
+      <p class="roadmap-note">CurdBatch is an early-stage project. The calculators above work today; the AI assistant is planned, not yet live.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>CurdBatch</strong> — open-source dairy batch formulation.</p>
+    <p>Contact: <a href="mailto:founder@curdbatch.site">founder@curdbatch.site</a></p>
+    <p>For planning and education. Confirm composition, labelling and compliance with current standards and laboratory testing.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
